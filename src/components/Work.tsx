@@ -17,14 +17,14 @@ const Work = () => {
       .getBoundingClientRect().left;
     const rect = box[0].getBoundingClientRect();
     const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-    let padding: number =
+    const padding: number =
       parseInt(window.getComputedStyle(box[0]).padding) / 2;
     translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
   }
 
   setTranslateX();
 
-  let timeline = gsap.timeline({
+  const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: ".work-section",
       start: "top top",
@@ -53,19 +53,40 @@ const Work = () => {
           My <span>Work</span>
         </h2>
         <div className="work-flex">
-          {[...Array(6)].map((_value, index) => (
+          {[
+            {
+              name: "AI Interview Platform",
+              category: "Web App",
+              tools: "Next.js, Firebase, Google AI SDK, VAPI AI",
+            },
+            {
+              name: "Password Vault",
+              category: "Security",
+              tools: "React, Supabase, Redux Toolkit, CryptoJS",
+            },
+            {
+              name: "AI Powered Notepad",
+              category: "Productivity",
+              tools: "React, AI APIs",
+            },
+            {
+              name: "Uber Clone",
+              category: "Mobile App",
+              tools: "React Native, Google Maps API",
+            },
+          ].map((project, index) => (
             <div className="work-box" key={index}>
               <div className="work-info">
                 <div className="work-title">
                   <h3>0{index + 1}</h3>
 
                   <div>
-                    <h4>Project Name</h4>
-                    <p>Category</p>
+                    <h4>{project.name}</h4>
+                    <p>{project.category}</p>
                   </div>
                 </div>
                 <h4>Tools and features</h4>
-                <p>Javascript, TypeScript, React, Threejs</p>
+                <p>{project.tools}</p>
               </div>
               <WorkImage image="/images/placeholder.webp" alt="" />
             </div>

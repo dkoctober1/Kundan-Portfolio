@@ -6,9 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          Final-year B.Tech Computer Science student skilled in Java, Python,
+          Spring Boot, MERN stack, and AWS Cloud. Experienced in full-stack
+          development, cloud deployment, and secure authentication. Certified
+          in Red Hat Enterprise Application Development and Ethical Hacking.
         </p>
       </div>
     </div>
